@@ -24,7 +24,7 @@ It also works on an existing Scaffold-ETH 2 Foundry project. Ask it to switch th
 
 ## Tested
 
-Run end to end on a MacBook Air (Apple M3, macOS 26.6, Foundry 1.8.6) on 7 Dec 2026, with oksolc 0.2.5 and `create-eth` 2.1.0:
+The skill always installs the latest releases. Last run end to end on 7 Dec 2026 on a MacBook Air (Apple M3, macOS 26.6) with oksolc 0.2.5, Foundry 1.10.1, solc 0.8.39 and `create-eth` 2.1.0, the latest release of each that day:
 
 | Check | Result |
 |---|---|
@@ -37,18 +37,16 @@ Build time for the starter app, clean build, median of 3 runs:
 
 | Compiler and settings | Time |
 |---|---|
-| solc 0.8.36, Scaffold-ETH defaults (no via-IR) | 0.77s |
-| solc 0.8.39, via-IR | 1.25s |
+| solc 0.8.39, Scaffold-ETH defaults (no via-IR) | 0.71s |
+| solc 0.8.39, via-IR | 1.26s |
 | oksolc 0.2.5, via-IR | 0.78s |
 | oksolc 0.2.5, via-IR, `jobs = 8` | 0.53s |
-
-The same steps were also run on Linux on 4 Dec 2026.
 
 ## Limits
 
 - Foundry only. The Hardhat flavor of Scaffold-ETH 2 is not covered.
-- oksolc compiles through via-IR only and targets Solidity 0.8.36 to 0.8.39. A contract pinned to an older version, such as `pragma solidity 0.8.20;`, will not compile.
-- There is no prebuilt oksolc binary yet, so the skill builds it from source with Zig 0.17.1.
+- oksolc compiles through via-IR only. oksolc 0.2.5 accepts Solidity 0.8.36 to 0.8.39, so a contract pinned to an older version, such as `pragma solidity 0.8.20;`, will not compile.
+- There is no prebuilt oksolc binary yet, so the skill builds the latest tag from source with the Zig version that tag requires (Zig 0.17.1 for oksolc 0.2.5).
 - The `solc` path in `foundry.toml` is per machine. Anyone who clones the project needs oksolc installed and their own path in that line.
 
 Issues with the compiler go to [okcontract/oksolc](https://github.com/okcontract/oksolc/issues).
